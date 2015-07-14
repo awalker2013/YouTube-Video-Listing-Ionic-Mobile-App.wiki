@@ -50,7 +50,7 @@ As you see the code, I also change the name of the app from `starter` to `youtub
 
 Don't forget to open up index.html and change the `<body ng-app="starter">` into `<body ng-app="youtubevideo">`.
 
-Step 6: Create an controller - the business logic - for the app to get the YouTube Data we want.
+**Step 6: Create an controller - the business logic - for the app to get the YouTube Data we want.**
 
      app.controller('mycontroller', function($scope, $http){
        $scope.videos = [];
@@ -60,7 +60,7 @@ We need Angular $scope and $http service to connect with YouTube using YouTube A
 
 Change `<body ng-app="youtubevideo">` to `<body ng-app="youtubevideo" ng-controller="mycontroller">`. 
 
-Step 7: Connect with YouTube using YouTube API V3. 
+**Step 7: Connect with YouTube using YouTube API V3. **
 
 Change our controller code into this: 
 
@@ -91,7 +91,7 @@ Now open your developer console, you should see 5 objects return by YouTube. Mak
 
 After successfully get the 5 objects and logged it onto the console. Change `console.log (child);` to `$scope.videos.push(child);` in order to push the data into videos array. We will use this array to display data with [ng-repeat](https://docs.angularjs.org/api/ng/directive/ngRepeat) directive provided by AngularJS. 
 
-**Step 7: Update the view (the index.html) using [Ioinc Card](http://ionicframework.com/docs/components/#card-images) to create a beautiful card display.  **
+**Step 8: Update the view (the index.html) using [Ioinc Card](http://ionicframework.com/docs/components/#card-images) to create a beautiful card display.**
 
 Update index.html like this:
 
