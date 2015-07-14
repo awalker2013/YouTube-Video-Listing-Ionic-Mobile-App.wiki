@@ -119,9 +119,57 @@ Update index.html like this:
     </ion-pane>
     </body>
 
-In AngularJS we use `{{ }}` to display data. Video represent each videos inside the data as in ng-repeat. Look the the return data from YouTube so you can find the correct path to the data you need to display onto the Ionic Card. 
+In AngularJS we use `{{ }}` to display data (data binding). Video represent each videos inside the data as in ng-repeat. Look at the return data from YouTube so you can find the correct path to the data you need to display onto the Ionic Card. On the feature image, we use ng-src instead of just src to make it Angular. We are loading the featured image from YouTube here. But we want to display the actual YouTube video instead so users can click and play the videos on their devices. Let's do that next. 
 
- 
+Step 9: Use third party library - [Angular YouTube Embed](https://github.com/brandly/angular-youtube-embed) to display the video.
+
+Go to [Angular YouTube Embed](https://github.com/brandly/angular-youtube-embed) Github page and follow the instruction to install Angular YouTube Embed via [bower](http://bower.io/)   
+
+Include the necessary javascript files in your index.html and inject Angular YouTube Embed into your Angular module as dependency like so: 
+
+`var app = angular.module('youtubevideo', ['ionic', 'youtube-embed']);`
+
+Inside our controller, we setup some properties for your YouTube player. Put below codes into our controller: 
+
+    $scope.playerVars = {
+      rel: 0,
+      showinfo: 0,
+      modestbranding: 0,
+    }
+
+For the complete player variables, check out YouTube doc [here](https://developers.google.com/youtube/player_parameters#Parameters). 
+
+Then we use the Angular YouTube Embed directive on our view (index.html) to display the video like so: 
+
+Replace `<img ng-src="{{video.snippet.thumbnails.high.url}}">` to `<div class="embed-responsive embed-responsive-16by9"><youtube-video class="embed-responsive-item" video-id="video.id.videoId" player-vars="playerVars"></youtube-video></div>` 
+
+The first Div is for responsive video so the video will scale according to screen size. Inside youtube-video directive, we set the video-id and player-vars. Video id is return by YouTube API V3. 
+
+We also need to put below css code into css/style.css to make the video responsive: 
+
+        .embed-responsive {
+          position: relative;
+          display: block;
+          height: 0;
+          padding: 0;
+          overflow: hidden;
+        }
+
+        .embed-responsive.embed-responsive-16by9 {
+          padding-bottom: 56.25%;
+        }
+
+        .embed-responsive-item {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          border: 0;
+        }
+
+Save all the files and review the app on your browser. You should see the YouTube video populated. 
 
 
 
