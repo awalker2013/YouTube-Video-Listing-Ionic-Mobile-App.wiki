@@ -31,24 +31,97 @@ cd into this new folder `$ cd youtubevideo/` and type `$ ionic serve` to start u
 Open the project you just created in your text editor. Look into www/ folder and under js/ folder you can find app.js file - the file control all the logic of the app, that Ionic created for us already. 
 
 Let's make the Angular Module more expressive by introduce an new variable called App like so: 
-(function() {
-  var app = angular.module('youtubevideo', ['ionic', 'youtube-embed']);
-  app.run(function($ionicPlatform) {
-    $ionicPlatform.ready(function() {
-      if(window.cordova && window.cordova.plugins.Keyboard) {
-        cordova.plugins.Keyboard.hideKeyboardAccessoryBar(true);
-      }
-      if(window.StatusBar) {
-        StatusBar.styleDefault();
-      }
-    });
-  });
-}());
 
+    (function() {
+      var app = angular.module('youtubevideo', ['ionic', 'youtube-embed']);
+      app.run(function($ionicPlatform) {
+        $ionicPlatform.ready(function() {
+          if(window.cordova && window.cordova.plugins.Keyboard) {
+            cordova.plugins.Keyboard.hideKeyboardAccessoryBar(true);
+          }
+          if(window.StatusBar) {
+            StatusBar.styleDefault();
+          }
+        });
+      });
+    }());
 
+As you see the code, I also change the name of the app from `starter` to `youtubevideo`. 
 
+Don't forget to open up index.html and change the `<body ng-app="starter">` into `<body ng-app="youtubevideo">`.
 
+Step 6: Create an controller - the business logic - for the app to get the YouTube Data we want.
 
+     app.controller('mycontroller', function($scope, $http){
+       $scope.videos = [];
+     });
+
+We need Angular $scope and $http service to connect with YouTube using YouTube API V3. We also create an empty videos array to store the videos we get from YouTube. Now connect the controller to our index.html page:
+
+Change `<body ng-app="youtubevideo">` to `<body ng-app="youtubevideo" ng-controller="mycontroller">`. 
+
+Step 7: Connect with YouTube using YouTube API V3. 
+
+Change our controller code into this: 
+
+    app.controller('mycontroller', function($scope, $http){
+        $scope.videos = [];
+
+        $scope.youtubeParams = {
+          key: [Your Google YouTube API V3 Key],
+          type: 'video',
+          maxResults: '5',
+          part: 'id,snippet',
+          q: [Your search keywords],
+          order: 'date',
+          channelId: [Your Channel ID],
+        }
+
+        $http.get('https://www.googleapis.com/youtube/v3/search' {params:$scope.youtubeParams}).success(function(response){
+          angular.forEach(response.items, function(child){
+            console.log (child);
+          });
+        });
+
+      });
+
+Please refer here to get your own [YouTube API V3 Key](https://developers.google.com/youtube/registering_an_application). 
+
+Now open your developer console, you should see 5 objects return by YouTube. Make sure you get these 3 objects before moving forward. If you did not receive the objects or there is error, make sure your YouTube API key is corrected and your channel ID is corrected. Also, make sure your "q" search term is not too narrow. 
+
+After successfully get the 5 objects and logged it onto the console. Change `console.log (child);` to `$scope.videos.push(child);` in order to push the data into videos array. We will use this array to display data with [ng-repeat](https://docs.angularjs.org/api/ng/directive/ngRepeat) directive provided by AngularJS. 
+
+**Step 7: Update the view (the index.html) using [Ioinc Card](http://ionicframework.com/docs/components/#card-images) to create a beautiful card display.  **
+
+Update index.html like this:
+
+    <body ng-app="youtubevideo" ng-controller="mycontroller">
+    <ion-pane>
+      <ion-header-bar class="bar-positive">
+        <h1 class="title">My Video App</h1>
+      </ion-header-bar>
+      <ion-content>
+        <div class="list card" ng-repeat="video in videos">
+          <div class="item item-text-wrap">
+            <h2>{{video.snippet.title}}</h2>
+            <p>{{video.snippet.publishedAt | limitTo: 10}}</p>
+          </div>
+          <div class="item item-image">
+            <img ng-src="{{video.snippet.thumbnails.high.url}}">
+          </div>
+          <div class="item item-divider">
+            <button class="button button-outline button-block button-positive">
+              Share this Video
+            </button>
+          </div>
+        </div>
+      </ion-content>
+    </ion-pane>
+    </body>
+
+In AngularJS we use `{{ }}` to display data. Video represent each videos inside the data as in ng-repeat. Look the the return data from YouTube so you can find the correct path to the data you need to display onto the Ionic Card. 
+
+ 
 
 
 
