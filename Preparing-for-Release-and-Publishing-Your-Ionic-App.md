@@ -8,3 +8,8 @@ Second, change the id value inside  `<widget id="com.ionicframework.youtubevideo
 
 Third, if you are updating your app. Please change your version number to a higher value. If this is your first time publishing the app, you do not need to change that.
 
+If you want your app only in portrait mode, you can add this line in the xml file as well:
+`<preference name="orientation" value="portrait" />`
+
+For more customization information, please visit [Cordova Official Site](https://cordova.apache.org/docs/en/4.0.0/config_ref_index.md.html)
+
