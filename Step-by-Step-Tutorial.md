@@ -229,11 +229,66 @@ Save all the files and review the app on your browser. You should see the YouTub
 
 Step 10: Upload your app onto Ionic View to test on REAL devices without going tho App store.
 
-Now the app is done, you can follow my other guide here on how to publish your app on Google Play Store and Apple App Store. But if you can't wait to share your app to your friends and family on REAL devices, we can use another wonderful service Ionic provide - Ionic View. 
+Now the app is done, you can follow my other guide here on how to publish your app on Google Play Store and Apple App Store. But if you can't wait to share your app to your friends and family on REAL devices, we can use another wonderful service Ionic provides - Ionic View. 
 
-First, Head over to our Ionic platform signup page to get signed up: [https://apps.ionic.io/signup](https://apps.ionic.io/signup)
+First, Head over to Ionic platform signup page to get signed up: [https://apps.ionic.io/signup](https://apps.ionic.io/signup)
 
 Then, in your command line, we can use Ionic CLI to upload your app like so: 
 `$ ionic upload`
 
 After it is done. install the 'Ionic View' app from the App Store. Log in with your credentials. Once logged in, you should see the app you uploaded previously. Now tell your friends and celebrate! 
+
+**Step 11: Introducing Wordpress REST API [http://wp-api.org/](http://wp-api.org/) **
+
+If you want to control your own data, have your own data backend without writing a single line of server codes, WordPress is here to rescue. Let's assuming you already have a WordPress site, and want to display your post (or custom post) on your mobile app. We will wire up your Wordpress site with 3 simple plugins and turn it into a REST API server. 
+
+Go to your wp-admin backend, and install following 3 plugins:
+[WP REST API](https://wordpress.org/plugins/json-rest-api/) 
+[Advanced Custom Fields](https://wordpress.org/plugins/advanced-custom-fields/)
+[WP REST API Custom Fields](https://wordpress.org/plugins/wp-rest-api-custom-fields/)
+
+Advanced Custom Fields (ACF) is to create custom field to store any meta you want for you mobile app (and your website of course). We want to add 1 extra custom field to our post called youtube_video_id to store our YouTube ID. So we can display our YouTube video just like using YouTube API. WP REST API Custom Fields is a plugin to make ACF available to WP REST API. 
+
+Go ahead and create coupled new posts with a new category name "shows". We will only query shows category so not all the posts show up in your app. Now create a custom field in ACF and link them to shows category. Add the YouTube IDs to posts you just created. That's it. Now your posts are ready to show in your Ionic App. 
+
+**Step 12 Add the logic in your controller to get the data from your WordPress site. **
+
+Your shows data will be under this URL: http://yourdomain.com/wp-json/posts?filter[category_name]=shows
+So in your app.js, add another $http.get to fetch data from this URL. By now, you should be very familiar with $http service:
+
+    //WordPress intergation
+    $scope.posts = [];
+    var wordpressUrl = "http://yourdomain.com/wp-json/posts?filter[category_name]=shows";
+    
+      $http.get(wordpressUrl)
+        .success(function(response){
+          console.log("Reveived getPosts via HTTP: ", response, status);
+          angular.forEach(response, function(child){
+            $scope.posts.push(child);
+          });
+        })
+        .error(function(response, status){
+          console.log("Error while received response. " + status + response);
+        });
+ 
+We also change our template to display our wordpress post instead of YouTube video. Comment out the `<div class="list card" ng-repeat="video in videos">` div and put in a new Ionic card like so:
+
+      <div class="list card" ng-repeat="post in posts">
+          <div class="item item-text-wrap">
+            <h2>{{post.title}}</h2>
+            <p><i class="ion ion-ios-calendar-outline"></i> {{post.date | limitTo: 10}}</p>
+          </div>
+          <div class="item item-image">
+            <div class="embed-responsive embed-responsive-16by9">
+              <youtube-video class="embed-responsive-item" video-id="post.meta.youtube_video_id" player-vars="playerVars"></youtube-video>
+            </div>
+          </div>
+          <div class="item item-divider">
+            <button class="button button-outline button-block button-positive">
+              Share this Video
+            </button>
+          </div>
+        </div>
+
+The ACF data is under the node "meta" in the response data. Test your app in your browser or simulator to see the change. 
+
