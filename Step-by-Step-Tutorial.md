@@ -138,7 +138,9 @@ Change our controller code into this:
 
       });
 
-Please refer here to get your own [YouTube API V3 Key](https://developers.google.com/youtube/registering_an_application). 
+Please refer here to get your own [YouTube API V3 Key](https://developers.google.com/youtube/registering_an_application). Also, take a look at YouTube Search API structure here: [https://developers.google.com/youtube/v3/docs/search/list](https://developers.google.com/youtube/v3/docs/search/list)
+
+We use the angular $http service here to get the data from YouTube. For more info about $http service, take a look at the official docs: [https://docs.angularjs.org/api/ng/service/$http](https://docs.angularjs.org/api/ng/service/$http)
 
 Now open your developer console, you should see 5 objects return by YouTube. Make sure you get these 3 objects before moving forward. If you did not receive the objects or there is error, make sure your YouTube API key is corrected and your channel ID is corrected. Also, make sure your "q" search term is not too narrow. 
 
