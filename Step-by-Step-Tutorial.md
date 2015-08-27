@@ -93,10 +93,25 @@ While we at it, let's update the html template to display the dummy data.
         </div>
 
 So in here, we use the Ionic card directive. More info how to use it here: [http://ionicframework.com/docs/components/#card-showcase](http://ionicframework.com/docs/components/#card-showcase)
-To populate the dummy data, we use the standard angularJS loop directive - ng-repeat. It just act like a for loop and loop tho all the object in the videos array and display it on the HTML. For more info about ng-repeat, take a look at Angular official docs. [https://docs.angularjs.org/api/ng/directive/ngRepeat](https://docs.angularjs.org/api/ng/directive/ngRepeat)
+To populate the dummy data, we use the standard angularJS loop directive - ng-repeat. It just act like a for loop and loop tho all the object in the videos array and display it on the HTML. For more info about ng-repeat, take a look at Angular official docs here: [https://docs.angularjs.org/api/ng/directive/ngRepeat](https://docs.angularjs.org/api/ng/directive/ngRepeat)
+
 We also use the awesome [Ionicons](http://ionicons.com/). And the ionic outline button for the share button. 
 
-Please save the project and review what you have done with $ ionic serve. 
+Please save the project and review what you have done with $ ionic serve. Right now, it is also a good time to review your app on iOs or Android simulators. In your terminal, type
+
+`$ ionic platform add ios`
+
+`$ ionic platform add android`
+
+If you have not installed iOs simulator, now it is a good time to add it as well if you are on a mac. 
+
+`$ npm -g install ios-sim`
+
+If you have xcode installed in your mac, running follow command will deploy your app onto iOs simulator:
+
+`$ ionic emulate ios -lc`
+
+You can also see the code and console logging via Safari developer tool. If everything looks alright, let move on to get some real data. 
 
 **Step 7: Connect with YouTube using YouTube API V3. **
 
@@ -208,5 +223,4 @@ We also need to put below css code into css/style.css to make the video responsi
         }
 
 Save all the files and review the app on your browser. You should see the YouTube video populated. 
-
 
