@@ -176,7 +176,7 @@ Update index.html like this:
 
 In AngularJS we use `{{ }}` to display data (data binding). Video represent each videos inside the data as in ng-repeat. Look at the return data from YouTube so you can find the correct path to the data you need to display onto the Ionic Card. On the feature image, we use ng-src instead of just src to make it Angular. We are loading the featured image from YouTube here. But we want to display the actual YouTube video instead so users can click and play the videos on their devices. Let's do that next. 
 
-Step 9: Use third party library - [Angular YouTube Embed](https://github.com/brandly/angular-youtube-embed) to display the video.
+**Step 9: Use third party library - [Angular YouTube Embed](https://github.com/brandly/angular-youtube-embed) to display the video.**
 
 Go to [Angular YouTube Embed](https://github.com/brandly/angular-youtube-embed) Github page and follow the instruction to install Angular YouTube Embed via [bower](http://bower.io/)   
 
@@ -226,3 +226,14 @@ We also need to put below css code into css/style.css to make the video responsi
 
 Save all the files and review the app on your browser. You should see the YouTube video populated. 
 
+
+Step 10: Upload your app onto Ionic View to test on REAL devices without going tho App store.
+
+Now the app is done, you can follow my other guide here on how to publish your app on Google Play Store and Apple App Store. But if you can't wait to share your app to your friends and family on REAL devices, we can use another wonderful service Ionic provide - Ionic View. 
+
+First, Head over to our Ionic platform signup page to get signed up: [https://apps.ionic.io/signup](https://apps.ionic.io/signup)
+
+Then, in your command line, we can use Ionic CLI to upload your app like so: 
+`$ ionic upload`
+
+After it is done. install the 'Ionic View' app from the App Store. Log in with your credentials. Once logged in, you should see the app you uploaded previously. Now tell your friends and celebrate! 
