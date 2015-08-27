@@ -244,8 +244,11 @@ If you want to control your own data, have your own data backend without writing
 
 Go to your wp-admin backend, and install following 3 plugins:
 [WP REST API](https://wordpress.org/plugins/json-rest-api/) 
+
 [Advanced Custom Fields](https://wordpress.org/plugins/advanced-custom-fields/)
+
 [WP REST API Custom Fields](https://wordpress.org/plugins/wp-rest-api-custom-fields/)
+
 
 Advanced Custom Fields (ACF) is to create custom field to store any meta you want for you mobile app (and your website of course). We want to add 1 extra custom field to our post called youtube_video_id to store our YouTube ID. So we can display our YouTube video just like using YouTube API. WP REST API Custom Fields is a plugin to make ACF available to WP REST API. 
 
