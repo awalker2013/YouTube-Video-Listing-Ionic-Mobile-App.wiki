@@ -130,7 +130,7 @@ Change our controller code into this:
           channelId: [Your Channel ID],
         }
 
-        $http.get('https://www.googleapis.com/youtube/v3/search' {params:$scope.youtubeParams}).success(function(response){
+        $http.get('https://www.googleapis.com/youtube/v3/search', {params:$scope.youtubeParams}).success(function(response){
           angular.forEach(response.items, function(child){
             console.log (child);
           });
