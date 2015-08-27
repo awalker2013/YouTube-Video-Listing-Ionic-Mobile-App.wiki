@@ -92,6 +92,12 @@ While we at it, let's update the html template to display the dummy data.
           </div>
         </div>
 
+So in here, we use the Ionic card directive. More info how to use it here: [http://ionicframework.com/docs/components/#card-showcase](http://ionicframework.com/docs/components/#card-showcase)
+To populate the dummy data, we use the standard angularJS loop directive - ng-repeat. It just act like a for loop and loop tho all the object in the videos array and display it on the HTML. For more info about ng-repeat, take a look at Angular official docs. [https://docs.angularjs.org/api/ng/directive/ngRepeat](https://docs.angularjs.org/api/ng/directive/ngRepeat)
+We also use the awesome [Ionicons](http://ionicons.com/). And the ionic outline button for the share button. 
+
+Please save the project and review what you have done with $ ionic serve. 
+
 **Step 7: Connect with YouTube using YouTube API V3. **
 
 Change our controller code into this: 
