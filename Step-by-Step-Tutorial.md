@@ -33,7 +33,7 @@ Open the project you just created in your text editor. Look into www/ folder and
 Let's make the Angular Module more expressive by introduce an new variable called App like so: 
 
     (function() {
-      var app = angular.module('youtubevideo', ['ionic', 'youtube-embed']);
+      var app = angular.module('youtubevideo', ['ionic']);
       app.run(function($ionicPlatform) {
         $ionicPlatform.ready(function() {
           if(window.cordova && window.cordova.plugins.Keyboard) {
@@ -56,7 +56,22 @@ Don't forget to open up index.html and change the `<body ng-app="starter">` into
        $scope.videos = [];
      });
 
-We need Angular $scope and $http service to connect with YouTube using YouTube API V3. We also create an empty videos array to store the videos we get from YouTube. Now connect the controller to our index.html page:
+We need Angular $scope and $http service to connect with YouTube using YouTube API V3. We also create an empty videos array to store the videos we get from YouTube. For now, we will just copy and paste some dummy data to populate the videos model. 
+
+    $scope.videos = [
+    {
+      title: "My first video",
+      date: "1-1-2015",
+      thumbnails: "http://i.ytimg.com/vi/bJp1ptX4F3M/maxresdefault.jpg",
+    }, 
+    {
+      title: "My second video",
+      date: "5-7-2015",
+      thumbnails: "http://i.ytimg.com/vi/NA2VerbOyt0/maxresdefault.jpg",
+    }
+    ]
+
+Now connect the controller to our index.html page:
 
 Change `<body ng-app="youtubevideo">` to `<body ng-app="youtubevideo" ng-controller="mycontroller">`. 
 
@@ -170,7 +185,6 @@ We also need to put below css code into css/style.css to make the video responsi
         }
 
 Save all the files and review the app on your browser. You should see the YouTube video populated. 
-
 
 
 
