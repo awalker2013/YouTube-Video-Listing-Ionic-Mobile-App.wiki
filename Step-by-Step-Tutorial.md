@@ -75,6 +75,23 @@ Now connect the controller to our index.html page:
 
 Change `<body ng-app="youtubevideo">` to `<body ng-app="youtubevideo" ng-controller="mycontroller">`. 
 
+While we at it, let's update the html template to display the dummy data. 
+
+    <div class="list card" ng-repeat="video in videos">
+          <div class="item item-text-wrap">
+            <h2>{{video.title}}</h2>
+            <p><i class="ion ion-ios-calendar-outline"></i> {{video.date | limitTo: 10}}</p>
+          </div>
+          <div class="item item-image">
+              <img ng-src="{{video.thumbnails}}">
+          </div>
+          <div class="item item-divider">
+            <button class="button button-outline button-block button-positive">
+              Share this Video
+            </button>
+          </div>
+        </div>
+
 **Step 7: Connect with YouTube using YouTube API V3. **
 
 Change our controller code into this: 
@@ -185,6 +202,5 @@ We also need to put below css code into css/style.css to make the video responsi
         }
 
 Save all the files and review the app on your browser. You should see the YouTube video populated. 
-
 
 
