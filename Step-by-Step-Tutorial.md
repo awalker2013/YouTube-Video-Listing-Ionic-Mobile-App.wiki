@@ -113,7 +113,7 @@ If you have xcode installed in your mac, running follow command will deploy your
 
 You can also see the code and console logging via Safari developer tool. If everything looks alright, let move on to get some real data. 
 
-**Step 7: Connect with YouTube using YouTube API V3. **
+**Step 7: Connect with YouTube using YouTube API V3.**
 
 Change our controller code into this: 
 
