@@ -230,7 +230,7 @@ Then, in your command line, we can use Ionic CLI to upload your app like so:
 
 After it is done. install the 'Ionic View' app from the App Store. Log in with your credentials. Once logged in, you should see the app you uploaded previously. Now tell your friends and celebrate! 
 
-** Step 11: Introducing Wordpress REST API [http://wp-api.org/](http://wp-api.org/) **
+**Step 11: Introducing Wordpress REST API [http://wp-api.org/](http://wp-api.org/)**
 
 If you want to control your own data, have your own data backend without writing a single line of server codes, WordPress is here to rescue. Let's assuming you already have a WordPress site, and want to display your post (or custom post) on your mobile app. We will wire up your Wordpress site with 3 simple plugins and turn it into a REST API server. 
 
@@ -246,7 +246,7 @@ Advanced Custom Fields (ACF) is to create custom field to store any meta you wan
 
 Go ahead and create coupled new posts with a new category name "shows". We will only query shows category so not all the posts show up in your app. Now create a custom field in ACF and link them to shows category. Add the YouTube IDs to posts you just created. That's it. Now your posts are ready to show in your Ionic App. 
 
-** Step 12 Add the logic in your controller to get the data from your WordPress site. **
+**Step 12 Add the logic in your controller to get the data from your WordPress site.**
 
 Your shows data will be under this URL: http://yourdomain.com/wp-json/posts?filter[category_name]=shows
 So in your app.js, add another $http.get to fetch data from this URL. By now, you should be very familiar with $http service:
