@@ -121,13 +121,13 @@ Change our controller code into this:
         $scope.videos = [];
 
         $scope.youtubeParams = {
-          key: [Your Google YouTube API V3 Key],
+          key: 'AIzaSyAnAi9xKNqI_xNGDKHtFZrInz5l_QkMqNs',
           type: 'video',
           maxResults: '5',
           part: 'id,snippet',
-          q: [Your search keywords],
+          q: 'creatorup',
           order: 'date',
-          channelId: [Your Channel ID],
+          channelId: 'UCeEqIv7lVwOOLnwxuuhQFuQ',
         }
 
         $http.get('https://www.googleapis.com/youtube/v3/search', {params:$scope.youtubeParams}).success(function(response){
@@ -294,4 +294,3 @@ We also change our template to display our wordpress post instead of YouTube vid
         </div>
 
 The ACF data is under the node "meta" in the response data. Test your app in your browser or simulator to see the change. 
-
