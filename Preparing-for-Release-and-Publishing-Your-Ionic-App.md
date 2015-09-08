@@ -37,12 +37,12 @@ If you keep getting command not find error, You can also just navigate to your a
 
 The myapp-signed.apk is the final signed apk file you need to upload onto Google Play Store or any other Android distribution networks. 
 
-6. Publish your app on Google Play Store. 
+**Publish your app on Google Play Store.** 
 Now that we have our release APK ready for the Google Play Store, we can create a Play Store listing and upload our APK. To start, you'll need to visit the [Google Play Store Developer Console](https://play.google.com/apps/publish/) and create a new developer account. It will cost $25 one time fee. 
 
 Once you have a developer account, you can go ahead and click "Publish an Android App on Google Play" and follow the on screen instruction. 
  
-7. Publish your app on Apple App Store.
+**Publish your app on Apple App Store.**
 
 First, make sure you are an Apple Developer by paying $99 to Apple. 
 After you become an Apple developer member, you should be able to go to apple member area: [Apple Member Center](https://developer.apple.com/membercenter/index.action)
