@@ -85,11 +85,7 @@ While we at it, let's update the html template to display the dummy data.
           <div class="item item-image">
               <img ng-src="{{video.thumbnails}}">
           </div>
-          <div class="item item-divider">
-            <button class="button button-outline button-block button-positive">
-              Share this Video
-            </button>
-          </div>
+          
         </div>
 
 So in here, we use the Ionic card directive. More info how to use it here: [http://ionicframework.com/docs/components/#card-showcase](http://ionicframework.com/docs/components/#card-showcase)
@@ -164,11 +160,7 @@ Update index.html like this:
           <div class="item item-image">
             <img ng-src="{{video.snippet.thumbnails.high.url}}">
           </div>
-          <div class="item item-divider">
-            <button class="button button-outline button-block button-positive">
-              Share this Video
-            </button>
-          </div>
+          
         </div>
       </ion-content>
     </ion-pane>
