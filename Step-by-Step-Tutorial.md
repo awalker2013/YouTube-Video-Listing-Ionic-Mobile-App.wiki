@@ -1,4 +1,4 @@
-Welcome to How to Create a Hybrid Mobile App with Ionic Framework demo app wiki! Below is a step by step guide to recreate this app from scratch. Let's start! 
+Welcome to How to Create a Hybrid Mobile App with Ionic Framework demo app wiki! Below is a step by step guide to recreating this app from scratch. Let's start! 
 
 **Step 1: Make sure you have installed Node.js**
 
@@ -16,9 +16,9 @@ If you do not see a version number, please install [node.js](https://nodejs.org/
 
 If you have any questions regarding the above 3 steps, please reference to [Ionic Official Getting Started](http://ionicframework.com/getting-started/). 
 
-Check all the installation by typing `$ ionic info` in your command line tool to check version number of all the required pieces.
+Check all the installation by typing `$ ionic info` in your command line tool to check the version number of all the required pieces.
 
-**Step 4: Create an new blank project with Ionic CLI tool**
+**Step 4: Create a new blank project with Ionic CLI tool**
 
 Go into the folder you want your project to be, for example: `$ cd mytestproject/`. Then, use ionic start command to create a new project using blank template:
 
@@ -28,9 +28,9 @@ cd into this new folder `$ cd youtubevideo/` and type `$ ionic serve` to start u
 
 **Step 5: Edit app.js** 
 
-Open the project you just created in your text editor. Look into www/ folder and under js/ folder you can find app.js file - the file control all the logic of the app, that Ionic created for us already. 
+Open the project you just created in your text editor. Look into www/ folder and under js/ folder you can find the app.js file - the file control all the logic of the app, that Ionic created for us already. 
 
-Let's make the Angular Module more expressive by introduce an new variable called App like so: 
+Let's make the Angular Module more expressive by introducing a new variable called App like so: 
 
     (function() {
       var app = angular.module('youtubevideo', ['ionic']);
@@ -50,7 +50,7 @@ As you see the code, I also change the name of the app from `starter` to `youtub
 
 Don't forget to open up index.html and change the `<body ng-app="starter">` into `<body ng-app="youtubevideo">`.
 
-**Step 6: Create an controller - the business logic - for the app to get the YouTube Data we want.**
+**Step 6: Create a controller - the business logic - for the app to get the YouTube Data we want.**
 
      app.controller('mycontroller', function($scope, $http){
        $scope.videos = [];
@@ -75,7 +75,7 @@ Now connect the controller to our index.html page:
 
 Change `<body ng-app="youtubevideo">` to `<body ng-app="youtubevideo" ng-controller="mycontroller">`. 
 
-While we at it, let's update the html template to display the dummy data. 
+While we at it, let's update the HTML template to display the dummy data. 
 
     <div class="list card" ng-repeat="video in videos">
           <div class="item item-text-wrap">
@@ -103,7 +103,7 @@ If you have not installed iOs simulator, now it is a good time to add it as well
 
 `$ npm -g install ios-sim`
 
-If you have xcode installed in your mac, running follow command will deploy your app onto iOs simulator:
+If you have Xcode installed in your mac, running follow command will deploy your app onto iOs simulator:
 
 `$ ionic emulate ios -lc`
 
@@ -138,7 +138,7 @@ Please refer here to get your own [YouTube API V3 Key](https://developers.google
 
 We use the angular $http service here to get the data from YouTube. For more info about $http service, take a look at the official docs: [https://docs.angularjs.org/api/ng/service/$http](https://docs.angularjs.org/api/ng/service/$http)
 
-Now open your developer console, you should see 5 objects return by YouTube. Make sure you get these 3 objects before moving forward. If you did not receive the objects or there is error, make sure your YouTube API key is corrected and your channel ID is corrected. Also, make sure your "q" search term is not too narrow. 
+Now open your developer console, you should see 5 objects return by YouTube. Make sure you get these 3 objects before moving forward. If you did not receive the objects or there is an error, make sure your YouTube API key is corrected and your channel ID is corrected. Also, make sure your "q" search term is not too narrow. 
 
 After successfully get the 5 objects and logged it onto the console. Change `console.log (child);` to `$scope.videos.push(child);` in order to push the data into videos array. We will use this array to display data with [ng-repeat](https://docs.angularjs.org/api/ng/directive/ngRepeat) directive provided by AngularJS. 
 
@@ -166,7 +166,7 @@ Update index.html like this:
     </ion-pane>
     </body>
 
-In AngularJS we use `{{ }}` to display data (data binding). Video represent each videos inside the data as in ng-repeat. Look at the return data from YouTube so you can find the correct path to the data you need to display onto the Ionic Card. On the feature image, we use ng-src instead of just src to make it Angular. We are loading the featured image from YouTube here. But we want to display the actual YouTube video instead so users can click and play the videos on their devices. Let's do that next. 
+In AngularJS, we use `{{ }}` to display data (data binding). Video represent each video inside the data as in ng-repeat. Look at the return data from YouTube so you can find the correct path to the data you need to display onto the Ionic Card. On the featured image, we use ng-src instead of just src to make it Angular. We are loading the featured image from YouTube here. But we want to display the actual YouTube video instead so users can click and play the videos on their devices. Let's do that next. 
 
 **Step 9: Use third party library - [Angular YouTube Embed](https://github.com/brandly/angular-youtube-embed) to display the video.**
 
@@ -190,7 +190,7 @@ Then we use the Angular YouTube Embed directive on our view (index.html) to disp
 
 Replace `<img ng-src="{{video.snippet.thumbnails.high.url}}">` to `<div class="embed-responsive embed-responsive-16by9"><youtube-video class="embed-responsive-item" video-id="video.id.videoId" player-vars="playerVars"></youtube-video></div>` 
 
-The first Div is for responsive video so the video will scale according to screen size. Inside youtube-video directive, we set the video-id and player-vars. Video id is return by YouTube API V3. 
+The first Div is for responsive video so the video will scale according to screen size. Inside youtube-video directive, we set the video-id and player-vars. Video id is returned by YouTube API V3. 
 
 We also need to put below css code into css/style.css to make the video responsive: 
 
@@ -232,7 +232,7 @@ After it is done. install the 'Ionic View' app from the App Store. Log in with y
 
 **Step 11: Introducing Wordpress REST API [http://wp-api.org/](http://wp-api.org/)**
 
-If you want to control your own data, have your own data backend without writing a single line of server codes, WordPress is here to rescue. Let's assuming you already have a WordPress site, and want to display your post (or custom post) on your mobile app. We will wire up your Wordpress site with 3 simple plugins and turn it into a REST API server. 
+If you want to control your own data, have your own data backend without writing a single line of server codes, WordPress is here to rescue. Let's assuming you already have a WordPress site and want to display your post (or custom post) on your mobile app. We will wire up your Wordpress site with 3 simple plugins and turn it into a REST API server. 
 
 Go to your wp-admin backend, and install following 3 plugins:
 [WP REST API](https://wordpress.org/plugins/json-rest-api/) 
@@ -242,7 +242,7 @@ Go to your wp-admin backend, and install following 3 plugins:
 [WP REST API Custom Fields](https://wordpress.org/plugins/wp-rest-api-custom-fields/)
 
 
-Advanced Custom Fields (ACF) is to create custom field to store any meta you want for you mobile app (and your website of course). We want to add 1 extra custom field to our post called youtube_video_id to store our YouTube ID. So we can display our YouTube video just like using YouTube API. WP REST API Custom Fields is a plugin to make ACF available to WP REST API. 
+Advanced Custom Fields (ACF) is to create a custom field to store any meta you want for you mobile app (and your website of course). We want to add 1 extra custom field to our post called youtube_video_id to store our YouTube ID. So we can display our YouTube video just like using YouTube API. WP REST API Custom Fields is a plugin to make ACF available to WP REST API. 
 
 Go ahead and create coupled new posts with a new category name "shows". We will only query shows category so not all the posts show up in your app. Now create a custom field in ACF and link them to shows category. Add the YouTube IDs to posts you just created. That's it. Now your posts are ready to show in your Ionic App. 
 
