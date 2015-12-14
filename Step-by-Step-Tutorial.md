@@ -11,9 +11,12 @@ If you do not see a version number, please install [node.js](https://nodejs.org/
 Additional packages: 
 
 Bower is a JavaScript package manager, like npm but for web libraries. Install it globally with
-npm install -g bower
+
+`npm install -g bower`
+
 Gulp is a JavaScript build system. Install it globally with
-npm install -g gulp
+
+`npm install -g gulp`
 
 **Step 2: install the latest Cordova and Ionic command-line tools.**
 
