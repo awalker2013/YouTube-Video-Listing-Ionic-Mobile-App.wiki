@@ -180,7 +180,9 @@ In AngularJS, we use `{{ }}` to display data (data binding). Video represent eac
 
 **Step 9: Use third party library - [Angular YouTube Embed](https://github.com/brandly/angular-youtube-embed) to display the video.**
 
-Go to [Angular YouTube Embed](https://github.com/brandly/angular-youtube-embed) Github page and follow the instruction to install Angular YouTube Embed via [bower](http://bower.io/)   
+Go to [Angular YouTube Embed](https://github.com/brandly/angular-youtube-embed) Github page and follow the instruction to install Angular YouTube Embed via [bower](http://bower.io/)
+
+`bower install angular-youtube-mb --save `  
 
 Include the necessary javascript files in your index.html and inject Angular YouTube Embed into your Angular module as dependency like so: 
 
